@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAXI - Tone of Voice LinkedIn</title>
+<style>
+:root{--b:#002855;--g:#cce97f;--l:#eef1f8;--w:#fff}
+body{margin:0;font-family:Arial,sans-serif;background:var(--l);color:var(--b)}
+.header{position:sticky;top:0;background:var(--b);color:#fff;padding:14px;text-align:center;font-weight:700}
+.wrap{max-width:900px;margin:auto;padding:20px;min-height:85vh}.card{background:#fff;padding:24px;border-radius:12px}
+.btn{width:100%;padding:14px;margin:8px 0;border:2px solid var(--b);background:var(--g);border-radius:10px;font-weight:700;cursor:pointer}
+.tag{display:inline-block;background:var(--l);padding:6px 10px;border-radius:20px;margin:4px}.axis{margin:18px 0}.labels{display:flex;justify-content:space-between;font-weight:bold}.line{height:4px;background:var(--b);position:relative}.dot{position:absolute;top:-7px;width:18px;height:18px;border-radius:50%;background:var(--g);border:2px solid var(--b)}
+@media(max-width:768px){.header{position:static}.wrap{padding:10px}}
+</style></head><body><div class='header'>PRAXI | Tone of Voice LinkedIn</div><div class='wrap'><div id='app'></div></div>
+<script>
+const Q=[
+['Post progetto concluso',['Desidero condividere un importante traguardo raggiunto dal team.','F'],['Grande soddisfazione per questo traguardo raggiunto insieme!','I']],
+['Introduci un tema complesso',['Analizziamo alcuni elementi chiave della questione.','F'],['Partiamo da una domanda che mi incuriosisce molto...','I']],
+['Attirare attenzione',['Vorrei condividere una riflessione.','F'],['Devo raccontarvi una cosa che mi ha colpito.','I']],
+['Commento articolo',['Condivido alcune considerazioni sul tema.','F'],['Questo tema mi ha fatto riflettere parecchio!','I']],
+['Promozione collega',['Complimenti per questo riconoscimento professionale.','S'],['Fantastica notizia! Complimenti davvero!','D']],
+['Novità del settore',['Si tratta di un cambiamento rilevante per il mercato.','S'],['Questa novità potrebbe cambiare le regole del gioco.','D']],
+['Un mio hook',['Negli ultimi mesi ho osservato un fenomeno che sta influenzando sempre più il modo in cui lavoriamo.','S'],['E se una delle convinzioni più diffuse sul lavoro fosse completamente sbagliata?','D']],
+['Chiusura post',['Qual è la vostra esperienza sul tema?','S'],['Voi cosa ne pensate?','D']],
+['Call to action finale',['Qual è la vostra esperienza su questo tema?','R'],['Qual è l\'idea più controcorrente che avete sviluppato a riguardo?','V']],
+['Commento a un post con cui non concordi',['Grazie per lo spunto. La mia esperienza mi porta a osservare il tema da una prospettiva leggermente diversa: credo che il contesto abbia un peso determinante.','R'],['Provoco un po\': e se stessimo guardando il problema dalla direzione sbagliata?','V']],
+['Discussione professionale',['Credo sia utile ascoltare tutti i punti di vista.','R'],['Una provocazione può aprire riflessioni interessanti.','V']],
+['Prassi consolidate',['Ogni approccio merita un’analisi equilibrata.','R'],['A volte serve rompere qualche schema.','V']],
+['Consiglio professionale',['Tre azioni che possono migliorare il risultato.','C'],['Un piccolo suggerimento che può fare una grande differenza.','E']],
+['Lezione appresa',['L’esperienza evidenzia alcuni aspetti da migliorare.','C'],['Questa esperienza mi ha davvero aperto gli occhi.','E']],
+['Progetto non riuscito',['L’esperienza evidenzia elementi utili per migliorare.','C'],['Ogni risultato è un’occasione di apprendimento.','E']],
+['Collaborazione',['Il confronto tra competenze diverse ha favorito il risultato.','C'],['È incredibile quante idee nascano quando le persone collaborano.','E']]
+];
+const A=[{n:'Esperto Autorevole',v:[15,15,15,20],d:'Competenza, metodo e credibilità.',k:['metodo','analisi','evidenze','risultati']},{n:'Ambasciatore Istituzionale',v:[10,20,10,30],d:'Tono professionale e composto.',k:['affidabilità','serietà','coerenza']},{n:'Pragmatico',v:[35,25,30,20],d:'Vai subito al punto.',k:['azioni','efficacia','risultati']},{n:'Mentore',v:[55,35,20,45],d:'Trasferisci esperienza e apprendimento.',k:['crescita','sviluppo','esperienza']},{n:'Professionista Equilibrato',v:[50,50,50,50],d:'Adatti il tono al contesto.',k:['equilibrio','chiarezza','valore']},{n:'Storyteller Professionale',v:[75,55,25,80],d:'Coinvolgi con storie ed esperienze.',k:['storie','impatto','apprendimento']},{n:'Coinvolgitore',v:[85,85,25,90],d:'Generi dialogo ed energia.',k:['energia','community','confronto']},{n:'Innovatore',v:[85,70,80,90],d:'Stimoli nuove prospettive.',k:['futuro','cambiamento','idee']},{n:'Provocatore Costruttivo',v:[80,90,95,85],d:'Rompi gli schemi per generare riflessione.',k:['provocazione','visione','dibattito']}];
+let i=0,s={F:0,I:0,S:0,D:0,R:0,V:0,C:0,E:0}; const app=document.getElementById('app');
+function sh(x){return x.sort(()=>Math.random()-.5)}
+function start(){app.innerHTML=`<div class='card'><h2>Che Tone of Voice hai su LinkedIn?</h2><p>Rispondi pensando a post, commenti, articoli e interazioni professionali su LinkedIn.</p><button class='btn' onclick='nextQ()'>Inizia</button></div>`}
+function nextQ(){window.scrollTo(0,0); if(i>=Q.length)return result(); let o=sh([Q[i][1],Q[i][2]]); app.innerHTML=`<div class='card'><div>Domanda ${i+1} di ${Q.length}</div><h3>${Q[i][0]}</h3><button class='btn' onclick="ans('${o[0][1]}')">${o[0][0]}</button><button class='btn' onclick="ans('${o[1][1]}')">${o[1][0]}</button></div>`}
+function ans(k){s[k]++;i++;nextQ()}
+const pct=(a,b)=>Math.round((b/(a+b))*100);
+function axis(l,r,p){return `<div class='axis'><div class='labels'><span>${l}</span><span>${r}</span></div><div class='line'><div class='dot' style='left:calc(${p}% - 9px)'></div></div></div>`}
+function closest(v){let b=A[0],d=9999;A.forEach(a=>{let x=Math.abs(v[0]-a.v[0])+Math.abs(v[1]-a.v[1])+Math.abs(v[2]-a.v[2])+Math.abs(v[3]-a.v[3]);if(x<d){d=x;b=a}});return b}
+function result(){let v=[pct(s.F,s.I),pct(s.S,s.D),pct(s.R,s.V),pct(s.C,s.E)]; let p=closest(v); window.profileData={p,v}; app.innerHTML=`<div class='card'><h2>${p.n}</h2><p>${p.d}</p>${axis('Formale','Informale',v[0])}${axis('Serio','Divertente',v[1])}${axis('Rispettoso','Irriverente',v[2])}${axis('Oggettivo','Entusiasta',v[3])}<h3>Keyword LinkedIn</h3>${p.k.map(k=>`<span class='tag'>${k}</span>`).join('')}<button class='btn' onclick='downloadPNG()'>Scarica i risultati</button></div>`}
+function downloadPNG(){let d=window.profileData; let c=document.createElement('canvas'); c.width=1200;c.height=900; let x=c.getContext('2d'); x.fillStyle='#fff';x.fillRect(0,0,1200,900); x.fillStyle='#002855'; x.font='bold 42px Arial'; x.fillText(d.p.n,40,70); x.font='24px Arial'; x.fillText(d.p.d,40,115); const names=[['Formale','Informale'],['Serio','Divertente'],['Rispettoso','Irriverente'],['Oggettivo','Entusiasta']]; let y=220; for(let n=0;n<4;n++){x.fillText(names[n][0],40,y);x.fillText(names[n][1],900,y);x.fillRect(220,y-10,550,4);x.fillStyle='#cce97f';x.beginPath();x.arc(220+550*d.v[n]/100,y-8,12,0,6.28);x.fill();x.fillStyle='#002855'; y+=120;} x.fillText('Keyword: '+d.p.k.join(', '),40,740); let a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='Tone_Of_Voice.png'; a.click();}
+start();
+</script></body></html>
